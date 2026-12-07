@@ -1,0 +1,58 @@
+:root {
+  --green: #17382c;
+  --green-soft: #446153;
+  --gold: #e8a538;
+  --gold-dark: #b56c18;
+  --cream: #f8f7f1;
+  --line: #e2e6de;
+  --text: #18352b;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --max: 1160px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  color: var(--green);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.section { padding: 72px 0; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.btn-gold { background: var(--gold); color: var(--green); }
+.btn-gold:hover { background: #d48d22; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: var(--gold-dark); }

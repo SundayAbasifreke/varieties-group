@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, whatsappLink } from "../data/site.js";
+import { products } from "../data/products.js";
+---
+
+<Layout title="Contact | Varieties Group" description="Contact Varieties Group to order rice, fertilizers, animal feed and farm equipment.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact us</p>
+      <h1>Let's talk about your order.</h1>
+      <p class="lead">Fill in the form and send it to us on WhatsApp, or call us directly.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <form id="orderForm" class="form">
+        <label>Your name
+          <input type="text" id="name" placeholder="Your full name" required />
+        </label>
+        <label>Product you need
+          <select id="product">
+            <option value="">General enquiry</option>
+            {products.map((p) => <option value={p.name}>{p.name}</option>)}
+          </select>
+        </label>
+        <label>Quantity
+          <input type="text" id="qty" placeholder="e.g. 20 bags of 50kg" />
+        </label>
+        <label>Message
+          <textarea id="msg" rows="4" placeholder="Tell us more about what you need"></textarea>
+        </label>
+        <button type="submit" class="btn btn-green">Send on WhatsApp</button>
+      </form>
+
+      <aside class="info">
+        <h3>Reach us directly</h3>
+        <a href={site.phoneLink}><strong>Call</strong><span>{site.phone}</span></a>
+        <a href={whatsappLink()} target="_blank" rel="noreferrer"><strong>WhatsApp</strong><span>{site.phone}</span></a>
+        {site.email && <a href={`mailto:${site.email}`}><strong>Email</strong><span>{site.email}</span></a>}
+        <div class="row"><strong>Location</strong><span>{site.address}</span></div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ number: site.whatsapp }}>
+  document.getElementById("orderForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const product = document.getElementById("product").value;
+    const qty = document.getElementById("qty").value.trim();
+    const msg = document.getElementById("msg").value.trim();
+
+    let text = `Hello Varieties Group, my name is ${name}.`;
+    if (product) text += `\nProduct: ${product}`;
+    if (qty) text += `\nQuantity: ${qty}`;
+    if (msg) text += `\n${msg}`;
+
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, "_blank");
+  });
+</script>
+
+<style>
+  .page-hero { padding: 56px 0 8px; }
+  h1 { font-size: clamp(36px, 6vw, 60px); margin-bottom: 16px; }
+  .lead { font-size: 17px; color: var(--green-soft); max-width: 560px; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; }
+
+  .form { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; }
+  label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green); }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #cbd8cc; border-radius: 10px; background: var(--cream); color: var(--text); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  .form .btn { border: 0; cursor: pointer; justify-self: start; }
+
+  .info { background: var(--green); color: #d7e1d8; border-radius: 18px; padding: 28px; }
+  .info h3 { color: #fff; margin-bottom: 16px; font-size: 24px; }
+  .info a, .info .row { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .info strong { color: var(--gold); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .info a:hover span { color: var(--gold); }
+
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>

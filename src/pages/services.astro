@@ -1,0 +1,86 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { whatsappLink } from "../data/site.js";
+
+const services = [
+  {
+    n: "01",
+    title: "Food & produce supply",
+    text: "Quality rice and food products for retailers, caterers, restaurants and bulk buyers. Choose from trusted brands in 25kg and 50kg bags.",
+    points: ["Parboiled and basmati rice", "Wholesale and bulk orders", "Steady supply for businesses"],
+  },
+  {
+    n: "02",
+    title: "Farm inputs supply",
+    text: "Dependable fertilizers and animal feed to support every stage of crop and livestock production.",
+    points: ["NPK 15-15-15 fertilizer", "Rice bran animal feed", "Ready stock for the season"],
+  },
+  {
+    n: "03",
+    title: "Farm equipment",
+    text: "Knapsack sprayers for applying herbicides, insecticides and liquid fertilizers on your farm.",
+    points: ["16 litre sprayers", "Several trusted brands", "Easy to use and carry"],
+  },
+  {
+    n: "04",
+    title: "Agricultural services",
+    text: "Practical support that helps farmers plan, improve operations and grow with confidence.",
+    points: ["Advice on farm inputs", "Help choosing the right products", "Talk to our team on WhatsApp"],
+  },
+];
+---
+
+<Layout title="Services | Varieties Group" description="Food supply, farm inputs, farm equipment and agricultural services from Varieties Group.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Our services</p>
+      <h1>More than supply.<br /><span>A partner in growth.</span></h1>
+      <p class="lead">From the kitchen to the farm, we help you get the right products and the right support.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container svc-grid">
+      {services.map((s) => (
+        <div class="svc">
+          <span class="num">Service {s.n}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <ul>
+            {s.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-row">
+      <div>
+        <h2>Discuss your needs.</h2>
+        <p>Tell us what you are planning and we will point you to the right products.</p>
+      </div>
+      <a href={whatsappLink()} target="_blank" rel="noreferrer" class="btn btn-gold">Chat on WhatsApp</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero { padding: 56px 0 8px; }
+  h1 { font-size: clamp(36px, 6vw, 60px); margin-bottom: 16px; }
+  h1 span { color: var(--gold-dark); }
+  .lead { font-size: 17px; color: var(--green-soft); max-width: 560px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .svc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+  .num { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #9cac9e; }
+  .svc h3 { font-size: 26px; margin: 8px 0 10px; }
+  .svc p { color: var(--green-soft); font-size: 15px; margin-bottom: 14px; }
+  ul { list-style: none; }
+  li { font-size: 14px; font-weight: 600; padding: 8px 0; border-top: 1px solid var(--line); }
+  li::before { content: "✓ "; color: var(--gold-dark); }
+  .cta { background: var(--green); padding: 56px 0; margin-top: 32px; }
+  .cta-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .cta h2 { color: #fff; margin-bottom: 8px; font-size: clamp(26px, 4vw, 38px); }
+  .cta p { color: #d7e1d8; }
+  @media (max-width: 800px) { .svc-grid { grid-template-columns: 1fr; } }
+</style>

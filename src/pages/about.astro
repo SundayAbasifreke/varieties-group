@@ -1,0 +1,72 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { whatsappLink } from "../data/site.js";
+
+const values = [
+  { title: "Quality first", text: "We supply products from brands our customers already know and trust, checked before they reach you." },
+  { title: "Reliable supply", text: "Retailers, caterers and farms need stock they can count on. We work to keep supply steady." },
+  { title: "Fair and clear", text: "Ask us on WhatsApp and we will tell you what is available and what it costs. No confusion." },
+];
+---
+
+<Layout title="About Us | Varieties Group" description="Varieties Group supplies quality rice, farm inputs and agricultural services across Nigeria.">
+  <section class="page-hero">
+    <div class="container two">
+      <div>
+        <p class="eyebrow">About us</p>
+        <h1>Rooted in purpose.<br /><span>Ready for what's next.</span></h1>
+        <!-- TODO: replace this text with the client's real story -->
+        <p class="lead">Varieties Group is a Nigerian supplier of wholesale food products and agricultural inputs. We bring quality rice, animal feed, fertilizers and farm equipment to families, businesses and farmers.</p>
+        <p class="lead">Our aim is simple: make good products easy to find and easy to order, whether you need one bag or a full load.</p>
+      </div>
+      <div class="img">
+        <img src="/images/grain-closeup-1.jpg" alt="Quality parboiled rice grains" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">What we stand for</p>
+      <h2>Our values.</h2>
+      <div class="val-grid">
+        {values.map((v) => (
+          <div class="val">
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-row">
+      <div>
+        <h2>Let's work together.</h2>
+        <p>Tell us what you need and we will get back to you.</p>
+      </div>
+      <a href={whatsappLink()} target="_blank" rel="noreferrer" class="btn btn-gold">Chat on WhatsApp</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero { padding: 56px 0 24px; }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(36px, 6vw, 60px); margin-bottom: 20px; }
+  h1 span { color: var(--gold-dark); }
+  h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 24px; }
+  .lead { font-size: 17px; color: var(--green-soft); margin-bottom: 14px; max-width: 560px; }
+  .img { border-radius: 28px; overflow: hidden; aspect-ratio: 1 / 1; box-shadow: 0 24px 50px rgba(23, 56, 44, 0.18); }
+  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .val-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .val { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .val h3 { font-size: 24px; margin-bottom: 10px; }
+  .val p { color: var(--green-soft); font-size: 15px; }
+  .cta { background: var(--green); padding: 56px 0; margin-top: 32px; }
+  .cta-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .cta h2 { color: #fff; margin-bottom: 8px; }
+  .cta p { color: #d7e1d8; }
+  @media (max-width: 900px) { .two, .val-grid { grid-template-columns: 1fr; } }
+</style>

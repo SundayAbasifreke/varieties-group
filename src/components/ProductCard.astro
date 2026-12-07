@@ -1,0 +1,33 @@
+---
+import { whatsappLink } from "../data/site.js";
+const { product } = Astro.props;
+---
+
+<article class="card">
+  <div class="img">
+    <img src={product.image} alt={product.name} loading="lazy" />
+    {product.tag && <span class="tag">{product.tag}</span>}
+  </div>
+  <div class="body">
+    <p class="cat">{product.category} · {product.size}</p>
+    <h3>{product.name}</h3>
+    <p class="desc">{product.description}</p>
+    <a href={whatsappLink(product.name)} target="_blank" rel="noreferrer" class="order">
+      Order on WhatsApp <span>→</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: 0.25s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(23, 56, 44, 0.12); }
+  .img { position: relative; aspect-ratio: 4 / 3.4; background: #eef0e8; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .tag { position: absolute; top: 12px; left: 12px; background: var(--gold); color: var(--green); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+  .body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+  .cat { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 6px; }
+  h3 { font-size: 22px; margin-bottom: 8px; }
+  .desc { font-size: 14px; color: var(--green-soft); flex: 1; }
+  .order { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: var(--green); }
+  .order:hover { color: var(--gold-dark); }
+</style>
